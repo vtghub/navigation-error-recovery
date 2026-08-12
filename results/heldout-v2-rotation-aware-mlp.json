@@ -1,0 +1,461 @@
+{
+  "model": "learned_ambiguity_aware_reranker",
+  "pairs": 30,
+  "tolerance_px": 10.0,
+  "accuracy_within_tolerance": 0.06666666666666667,
+  "mean_error_px": 332.4555197595756,
+  "mean_latency_ms": 10312.707866667188,
+  "rotation_aware": true,
+  "samples": [
+    {
+      "sample_id": "0000_dram",
+      "prediction": [
+        522.9402952661045,
+        520.1018566895041
+      ],
+      "ground_truth": [
+        481.0,
+        129.0
+      ],
+      "error_px": 393.3441885588058,
+      "latency_ms": 11868.503200006671,
+      "score": 0.0,
+      "ambiguous_candidates": 732
+    },
+    {
+      "sample_id": "0001_finfet",
+      "prediction": [
+        395.9671614317283,
+        223.27432228622362
+      ],
+      "ground_truth": [
+        129.0,
+        788.0
+      ],
+      "error_px": 624.649146603274,
+      "latency_ms": 10359.923899988644,
+      "score": 0.1140500274182179,
+      "ambiguous_candidates": 1
+    },
+    {
+      "sample_id": "0002_dram",
+      "prediction": [
+        118.83921901301572,
+        584.7709410066359
+      ],
+      "ground_truth": [
+        595.0,
+        517.0
+      ],
+      "error_px": 480.9594471419183,
+      "latency_ms": 9769.779700000072,
+      "score": 0.9792105833771773,
+      "ambiguous_candidates": 1
+    },
+    {
+      "sample_id": "0003_finfet",
+      "prediction": [
+        414.0062098277361,
+        349.9885909353849
+      ],
+      "ground_truth": [
+        401.0,
+        784.0
+      ],
+      "error_px": 434.2062467219188,
+      "latency_ms": 10663.923000000068,
+      "score": 0.0,
+      "ambiguous_candidates": 19
+    },
+    {
+      "sample_id": "0004_dram",
+      "prediction": [
+        89.18647992025154,
+        336.03632110165626
+      ],
+      "ground_truth": [
+        88.0,
+        318.0
+      ],
+      "error_px": 18.075303966550905,
+      "latency_ms": 11275.189899999532,
+      "score": 0.07276895949593043,
+      "ambiguous_candidates": 1
+    },
+    {
+      "sample_id": "0005_finfet",
+      "prediction": [
+        413.99259727718356,
+        514.9906735040215
+      ],
+      "ground_truth": [
+        196.0,
+        366.0
+      ],
+      "error_px": 264.0435442476,
+      "latency_ms": 9999.206299995421,
+      "score": 0.0,
+      "ambiguous_candidates": 21
+    },
+    {
+      "sample_id": "0006_dram",
+      "prediction": [
+        766.8449225027331,
+        847.1558030062681
+      ],
+      "ground_truth": [
+        772.0,
+        467.0
+      ],
+      "error_px": 380.1907539424695,
+      "latency_ms": 10258.979700010968,
+      "score": 0.01208988068386907,
+      "ambiguous_candidates": 2
+    },
+    {
+      "sample_id": "0007_finfet",
+      "prediction": [
+        520.5506132035017,
+        527.0282110619894
+      ],
+      "ground_truth": [
+        276.0,
+        269.0
+      ],
+      "error_px": 355.50465555609713,
+      "latency_ms": 10277.81070000492,
+      "score": 0.0,
+      "ambiguous_candidates": 45
+    },
+    {
+      "sample_id": "0008_dram",
+      "prediction": [
+        510.9726004009214,
+        510.94809326847695
+      ],
+      "ground_truth": [
+        745.0,
+        326.0
+      ],
+      "error_px": 298.2861394144087,
+      "latency_ms": 9985.063300002366,
+      "score": 0.0,
+      "ambiguous_candidates": 64
+    },
+    {
+      "sample_id": "0009_finfet",
+      "prediction": [
+        666.4837913434643,
+        684.561356895431
+      ],
+      "ground_truth": [
+        666.0,
+        684.0
+      ],
+      "error_px": 0.7410638488409291,
+      "latency_ms": 9946.821599995019,
+      "score": 0.09594951229020554,
+      "ambiguous_candidates": 1
+    },
+    {
+      "sample_id": "0010_dram",
+      "prediction": [
+        499.2058552471092,
+        528.2715213667291
+      ],
+      "ground_truth": [
+        732.0,
+        513.0
+      ],
+      "error_px": 233.29452028730623,
+      "latency_ms": 10955.454399998416,
+      "score": 0.0,
+      "ambiguous_candidates": 656
+    },
+    {
+      "sample_id": "0011_finfet",
+      "prediction": [
+        838.7962144682111,
+        780.3718969818103
+      ],
+      "ground_truth": [
+        456.0,
+        193.0
+      ],
+      "error_px": 701.0982008072785,
+      "latency_ms": 10046.284399999422,
+      "score": 0.3976518198024004,
+      "ambiguous_candidates": 1
+    },
+    {
+      "sample_id": "0012_dram",
+      "prediction": [
+        390.91154500615124,
+        576.0249493903831
+      ],
+      "ground_truth": [
+        665.0,
+        911.0
+      ],
+      "error_px": 432.81955326883104,
+      "latency_ms": 10153.650899999775,
+      "score": 0.0,
+      "ambiguous_candidates": 14
+    },
+    {
+      "sample_id": "0013_finfet",
+      "prediction": [
+        492.38199458483757,
+        327.8342706143072
+      ],
+      "ground_truth": [
+        348.0,
+        233.0
+      ],
+      "error_px": 172.74171251682006,
+      "latency_ms": 10528.577200006112,
+      "score": 0.0018835644911943117,
+      "ambiguous_candidates": 2
+    },
+    {
+      "sample_id": "0014_dram",
+      "prediction": [
+        431.0171563554152,
+        489.9372295582503
+      ],
+      "ground_truth": [
+        706.0,
+        324.0
+      ],
+      "error_px": 321.17087111431766,
+      "latency_ms": 10172.169700002996,
+      "score": 0.0,
+      "ambiguous_candidates": 28
+    },
+    {
+      "sample_id": "0015_finfet",
+      "prediction": [
+        434.7670072973546,
+        185.91817131206088
+      ],
+      "ground_truth": [
+        419.0,
+        710.0
+      ],
+      "error_px": 524.3189503346309,
+      "latency_ms": 10131.31300000532,
+      "score": 0.37105989611316914,
+      "ambiguous_candidates": 1
+    },
+    {
+      "sample_id": "0016_dram",
+      "prediction": [
+        483.0519352267871,
+        473.9858378074413
+      ],
+      "ground_truth": [
+        844.0,
+        387.0
+      ],
+      "error_px": 371.2816201249261,
+      "latency_ms": 10200.777000005473,
+      "score": 0.0,
+      "ambiguous_candidates": 79
+    },
+    {
+      "sample_id": "0017_finfet",
+      "prediction": [
+        483.9818317222281,
+        587.9153637754671
+      ],
+      "ground_truth": [
+        258.0,
+        175.0
+      ],
+      "error_px": 470.70891845211486,
+      "latency_ms": 10041.934299995773,
+      "score": 0.0,
+      "ambiguous_candidates": 46
+    },
+    {
+      "sample_id": "0018_dram",
+      "prediction": [
+        503.44573590637685,
+        512.4332121120455
+      ],
+      "ground_truth": [
+        920.0,
+        221.0
+      ],
+      "error_px": 508.3805386288153,
+      "latency_ms": 10108.33200000343,
+      "score": 0.0,
+      "ambiguous_candidates": 628
+    },
+    {
+      "sample_id": "0019_finfet",
+      "prediction": [
+        430.97528910958556,
+        611.8134076462923
+      ],
+      "ground_truth": [
+        635.0,
+        636.0
+      ],
+      "error_px": 205.45333753337187,
+      "latency_ms": 10340.66860000894,
+      "score": 0.0,
+      "ambiguous_candidates": 23
+    },
+    {
+      "sample_id": "0020_dram",
+      "prediction": [
+        486.0809344200302,
+        475.7648686086451
+      ],
+      "ground_truth": [
+        154.0,
+        647.0
+      ],
+      "error_px": 373.6297863231664,
+      "latency_ms": 10137.518899995484,
+      "score": 0.0,
+      "ambiguous_candidates": 702
+    },
+    {
+      "sample_id": "0021_finfet",
+      "prediction": [
+        309.99092062777663,
+        571.9952077222338
+      ],
+      "ground_truth": [
+        273.0,
+        685.0
+      ],
+      "error_px": 118.90505156061101,
+      "latency_ms": 9904.793699999573,
+      "score": 0.9961932164687912,
+      "ambiguous_candidates": 1
+    },
+    {
+      "sample_id": "0022_dram",
+      "prediction": [
+        514.0041712621929,
+        472.41639668535606
+      ],
+      "ground_truth": [
+        347.0,
+        938.0
+      ],
+      "error_px": 494.62964417270786,
+      "latency_ms": 10794.750100001693,
+      "score": 0.0,
+      "ambiguous_candidates": 767
+    },
+    {
+      "sample_id": "0023_finfet",
+      "prediction": [
+        608.0130414446754,
+        564.0004365186544
+      ],
+      "ground_truth": [
+        132.0,
+        654.0
+      ],
+      "error_px": 484.44642330421124,
+      "latency_ms": 10007.362300006207,
+      "score": 0.0,
+      "ambiguous_candidates": 21
+    },
+    {
+      "sample_id": "0024_dram",
+      "prediction": [
+        506.6376096053507,
+        480.9996384446035
+      ],
+      "ground_truth": [
+        573.0,
+        410.0
+      ],
+      "error_px": 97.184955204786,
+      "latency_ms": 10037.167099988437,
+      "score": 0.0,
+      "ambiguous_candidates": 27
+    },
+    {
+      "sample_id": "0025_finfet",
+      "prediction": [
+        489.9845589212898,
+        592.0156866934736
+      ],
+      "ground_truth": [
+        309.0,
+        643.0
+      ],
+      "error_px": 188.0287498529729,
+      "latency_ms": 10410.947299998952,
+      "score": 0.0,
+      "ambiguous_candidates": 9
+    },
+    {
+      "sample_id": "0026_dram",
+      "prediction": [
+        489.0116496572183,
+        460.0046643965906
+      ],
+      "ground_truth": [
+        667.0,
+        357.0
+      ],
+      "error_px": 205.64487288818816,
+      "latency_ms": 10063.108399990597,
+      "score": 0.0,
+      "ambiguous_candidates": 19
+    },
+    {
+      "sample_id": "0027_finfet",
+      "prediction": [
+        223.03606392889063,
+        609.8096551164396
+      ],
+      "ground_truth": [
+        549.0,
+        597.0
+      ],
+      "error_px": 326.2155343989192,
+      "latency_ms": 9748.975900001824,
+      "score": 0.0,
+      "ambiguous_candidates": 6
+    },
+    {
+      "sample_id": "0028_dram",
+      "prediction": [
+        382.8386704400201,
+        463.020046510586
+      ],
+      "ground_truth": [
+        106.0,
+        871.0
+      ],
+      "error_px": 493.038834069105,
+      "latency_ms": 10988.710999998148,
+      "score": 0.0,
+      "ambiguous_candidates": 32
+    },
+    {
+      "sample_id": "0029_finfet",
+      "prediction": [
+        70.5381908936668,
+        382.4041251948299
+      ],
+      "ground_truth": [
+        70.0,
+        382.0
+      ],
+      "error_px": 0.6730279423041408,
+      "latency_ms": 10203.53850000538,
+      "score": 0.9934236305650228,
+      "ambiguous_candidates": 1
+    }
+  ]
+}

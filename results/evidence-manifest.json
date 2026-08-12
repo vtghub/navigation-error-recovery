@@ -1,0 +1,32 @@
+{
+  "project": "Drift-Sense: AI-Powered Navigation-Error Recovery for Wafer Inspection Tools",
+  "pairs_evaluated": 30,
+  "coordinate_outputs": 30,
+  "tolerance_px": 10.0,
+  "accuracy_within_tolerance": 0.06666666666666667,
+  "mean_error_px": 293.4331757898938,
+  "mean_latency_ms": 2241.058976664499,
+  "calibration": {
+    "threshold": 0.999987056579143,
+    "coverage": 0.03333333333333333,
+    "accepted_pairs": 1,
+    "precision_within_tolerance": 1.0
+  },
+  "calibration_warning": null,
+  "visual_evidence": [
+    "results\\0009_finfet-success.png",
+    "results\\0017_finfet-failure.png"
+  ],
+  "source_documents": [
+    "docs/IMPLEMENTATION_PLAN.md",
+    "docs/MEMORY.md",
+    "docs/DIAGRAMS.md",
+    "docs/DEMO_VIDEO_SCRIPT.md",
+    "docs/SUBMISSION_SLIDES.md"
+  ],
+  "reproduce": [
+    "python validate_dataset.py --dataset-dir data/v2/heldout",
+    "python benchmark.py --dataset-dir data/v2/heldout --weights models/reranker.json --output results/heldout-v2.json",
+    "python calibrate_confidence.py --results results/heldout-v2.json --output results/confidence-calibration.json"
+  ]
+}

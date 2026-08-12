@@ -10,3 +10,8 @@ models/*.pt
 !results/heldout-v2-stratified.json
 !results/0009_finfet-success.png
 !results/0017_finfet-failure.png
+!results/retrieval-v2-default.json
+!results/retrieval-v2-rotation-aware.json
+!results/heldout-v2-rotation-aware-mlp.json
+!results/confidence-calibration-v2.json
+!results/evidence-manifest.json

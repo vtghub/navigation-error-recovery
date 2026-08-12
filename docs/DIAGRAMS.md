@@ -3,7 +3,7 @@
 These diagrams are living artifacts. Update their `Updated` line and affected
 nodes after every implementation phase.
 
-Updated: 2026-08-12 — phase tracking initialized on `feature/submission-readiness`
+Updated: 2026-08-12 — phases 4–6 implemented; release gate in progress
 
 ## Architecture diagram
 
@@ -18,6 +18,7 @@ flowchart LR
     R --> C["Multi-scale NCC\ncoarse retrieval"]
     S --> C
     C --> L["Portable MLP reranker\ncurrent default"]
+    C -. "opt-in five-angle retrieval\ncoverage diagnostic" .-> HD["Candidate-quality report\n93.3% coarse recall"]
     C -. "experimental candidates" .-> CNN["Siamese CNN\nmatch + offset heads"]
     L --> Q["Sub-pixel refinement\nseparation confidence"]
     CNN -. "not promoted" .-> Q
@@ -25,6 +26,8 @@ flowchart LR
   end
   M --> B["Benchmark + stratification"]
   XY --> B
+  B --> Cal["Held-out calibration\nescalate below threshold"]
+  Cal --> Ev["Evidence manifest\n30 outputs + visuals"]
 ```
 
 ## Feature map diagram
@@ -35,6 +38,7 @@ flowchart TB
   Search["Search image"] --> NCC["FFT normalized\ncross-correlation maps"]
   Resize --> NCC
   NCC --> Peaks["Separated periodic peaks\nscale + rotation candidate"]
+  Peaks -. "coverage measurement" .-> Recall["Recall@10 / Recall@20\nrotation-aware option"]
   Peaks --> F1["Raw NCC"]
   Peaks --> F2["Gradient NCC"]
   Peaks --> F3["Contrast similarity"]
@@ -66,4 +70,6 @@ sequenceDiagram
   I->>R: refine selected NCC peak
   R-->>I: sub-pixel coordinate + separation confidence
   I-->>E: single (x, y) output
+  Note over I: Offline calibration may flag low confidence for review;
+  Note over I: evaluator output remains one coordinate.
 ```

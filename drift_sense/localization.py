@@ -13,10 +13,10 @@ from PIL import Image
 # supplied explicitly for offline experiments, but did not justify their
 # inference-time cost in the initial held-out experiment.
 DEFAULT_SCALE_CANDIDATES = (0.09, 0.095, 0.10, 0.105, 0.11, 0.115, 0.12, 0.125)
-# Keep the CPU baseline fast.  Rotation-aware retrieval is available by passing
-# (-2.0, 0.0, 2.0) explicitly; its higher recall needs a stronger re-ranker to
-# justify its 3x retrieval cost.
+# Keep the CPU baseline fast. The wider preset spans the hard profile's
+# documented rotation range, but costs five NCC sweeps rather than one.
 DEFAULT_ROTATION_CANDIDATES = (0.0,)
+ROTATION_AWARE_CANDIDATES = (-3.5, -2.0, 0.0, 2.0, 3.5)
 
 
 @dataclass(frozen=True)

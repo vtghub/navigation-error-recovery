@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from .localization import LocalizationCandidate, _query_at_transform, refine_candidate_subpixel, retrieve_candidates
+from .localization import DEFAULT_ROTATION_CANDIDATES, LocalizationCandidate, _query_at_transform, refine_candidate_subpixel, retrieve_candidates
 
 
 FEATURE_NAMES = ("raw_ncc", "gradient_ncc", "contrast_similarity", "edge_energy_similarity", "rotation_match")
@@ -202,10 +202,11 @@ def rerank_reference(
     model: LinearReranker | MLPReranker,
     *,
     per_scale: int = 20,
+    rotation_candidates: tuple[float, ...] = DEFAULT_ROTATION_CANDIDATES,
     tie_delta: float = 0.002,
     refine_subpixel: bool = True,
 ) -> tuple[LocalizationCandidate, float, int]:
-    candidates = retrieve_candidates(reference, search, per_scale=per_scale)
+    candidates = retrieve_candidates(reference, search, per_scale=per_scale, rotation_candidates=rotation_candidates)
     query_cache: dict[tuple[float, float], tuple[np.ndarray, np.ndarray, float, float]] = {}
     features = np.vstack([candidate_features(reference, search, candidate, query_cache=query_cache) for candidate in candidates])
     probabilities = model.predict_proba(features)

@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from time import perf_counter
 
-from drift_sense.localization import load_grayscale, locate_reference
+from drift_sense.localization import ROTATION_AWARE_CANDIDATES, load_grayscale, locate_reference
 from drift_sense.reranker import load_reranker, rerank_reference
 
 
@@ -17,19 +17,21 @@ def main() -> None:
     parser.add_argument("--tolerance-px", type=float, default=10.0)
     parser.add_argument("--output", type=Path, default=None)
     parser.add_argument("--weights", type=Path, default=None, help="optional trained re-ranker JSON")
+    parser.add_argument("--rotation-aware", action="store_true", help="use the five-angle robustness retrieval preset")
     args = parser.parse_args()
     payload = json.loads((args.dataset_dir / "metadata.json").read_text(encoding="utf-8"))
     model = load_reranker(args.weights) if args.weights else None
+    rotations = ROTATION_AWARE_CANDIDATES if args.rotation_aware else (0.0,)
     samples = []
     for sample in payload["samples"]:
         started = perf_counter()
         reference = load_grayscale(str(args.dataset_dir / sample["reference_file"]))
         search = load_grayscale(str(args.dataset_dir / sample["search_file"]))
         if model:
-            candidate, score, ambiguity_count = rerank_reference(reference, search, model)
+            candidate, score, ambiguity_count = rerank_reference(reference, search, model, rotation_candidates=rotations)
             prediction_x, prediction_y = candidate.center_x, candidate.center_y
         else:
-            result = locate_reference(reference, search)
+            result = locate_reference(reference, search, rotation_candidates=rotations)
             prediction_x, prediction_y, score, ambiguity_count = result.center_x, result.center_y, result.score, result.ambiguous_candidates
         elapsed_ms = (perf_counter() - started) * 1000
         dx, dy = prediction_x - sample["true_center_x"], prediction_y - sample["true_center_y"]
@@ -46,6 +48,7 @@ def main() -> None:
         "accuracy_within_tolerance": sum(item["error_px"] <= args.tolerance_px for item in samples) / len(samples),
         "mean_error_px": sum(item["error_px"] for item in samples) / len(samples),
         "mean_latency_ms": sum(item["latency_ms"] for item in samples) / len(samples),
+        "rotation_aware": args.rotation_aware,
         "samples": samples,
     }
     rendered = json.dumps(summary, indent=2)

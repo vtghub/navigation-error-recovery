@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from drift_sense.localization import LocalizationCandidate, load_grayscale, retrieve_candidates
+from drift_sense.localization import ROTATION_AWARE_CANDIDATES, LocalizationCandidate, load_grayscale, retrieve_candidates
 from drift_sense.reranker import candidate_features, fit_mlp_reranker, fit_reranker
 
 
@@ -19,14 +19,16 @@ def main() -> None:
     parser.add_argument("--tolerance-px", type=float, default=10.0)
     parser.add_argument("--per-scale", type=int, default=12)
     parser.add_argument("--model", choices=("linear", "mlp"), default="linear")
+    parser.add_argument("--rotation-aware", action="store_true", help="mine candidates with the five-angle robustness preset")
     args = parser.parse_args()
     payload = json.loads((args.dataset_dir / "metadata.json").read_text(encoding="utf-8"))
     all_features: list[np.ndarray] = []
     labels: list[int] = []
+    rotations = ROTATION_AWARE_CANDIDATES if args.rotation_aware else (0.0,)
     for sample in payload["samples"]:
         reference = load_grayscale(str(args.dataset_dir / sample["reference_file"]))
         search = load_grayscale(str(args.dataset_dir / sample["search_file"]))
-        candidates = retrieve_candidates(reference, search, per_scale=args.per_scale)
+        candidates = retrieve_candidates(reference, search, per_scale=args.per_scale, rotation_candidates=rotations)
         # Always add the labelled site during training; it guarantees a positive
         # example even when raw correlation loses it among periodic decoys.
         labelled_scale = sample["pattern_width"] / reference.shape[1]
