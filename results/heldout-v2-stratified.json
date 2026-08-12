@@ -1,0 +1,66 @@
+{
+  "model": "learned_ambiguity_aware_reranker",
+  "tolerance_px": 10.0,
+  "overall": {
+    "pairs": 30,
+    "within_tolerance": 0.06666666666666667,
+    "mean_error_px": 293.4331757898938,
+    "mean_latency_ms": 2241.058976664499
+  },
+  "strata": {
+    "ambiguity/multiple": {
+      "pairs": 23,
+      "within_tolerance": 0.043478260869565216,
+      "mean_error_px": 281.79292447566905,
+      "mean_latency_ms": 2251.8867478236484
+    },
+    "ambiguity/single": {
+      "pairs": 7,
+      "within_tolerance": 0.14285714285714285,
+      "mean_error_px": 331.6797158223468,
+      "mean_latency_ms": 2205.482014284436
+    },
+    "architecture/dram": {
+      "pairs": 15,
+      "within_tolerance": 0.06666666666666667,
+      "mean_error_px": 350.4902464917167,
+      "mean_latency_ms": 2260.933499998646
+    },
+    "architecture/finfet": {
+      "pairs": 15,
+      "within_tolerance": 0.06666666666666667,
+      "mean_error_px": 236.37610508807106,
+      "mean_latency_ms": 2221.184453330352
+    },
+    "rotation/high (>=2.5\u00b0)": {
+      "pairs": 9,
+      "within_tolerance": 0.1111111111111111,
+      "mean_error_px": 259.3392502809574,
+      "mean_latency_ms": 2205.4943999957886
+    },
+    "rotation/low (<1.2\u00b0)": {
+      "pairs": 10,
+      "within_tolerance": 0.0,
+      "mean_error_px": 358.27383028207566,
+      "mean_latency_ms": 2266.3263600014034
+    },
+    "rotation/medium (<2.5\u00b0)": {
+      "pairs": 11,
+      "within_tolerance": 0.09090909090909091,
+      "mean_error_px": 262.38215621340385,
+      "mean_latency_ms": 2247.1869181780758
+    },
+    "search_noise/high (<12)": {
+      "pairs": 13,
+      "within_tolerance": 0.07692307692307693,
+      "mean_error_px": 272.7477596249797,
+      "mean_latency_ms": 2216.9267538433464
+    },
+    "search_noise/severe (>=12)": {
+      "pairs": 17,
+      "within_tolerance": 0.058823529411764705,
+      "mean_error_px": 309.25143521012234,
+      "mean_latency_ms": 2259.513029410086
+    }
+  }
+}

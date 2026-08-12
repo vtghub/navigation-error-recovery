@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/
+artifacts/
+results/*.json
+models/*.json
+models/*.pt
+!models/reranker.json
+!results/heldout-v2-stratified.json
+!results/0009_finfet-success.png
+!results/0017_finfet-failure.png
