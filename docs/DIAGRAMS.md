@@ -3,7 +3,7 @@
 These diagrams are living artifacts. Update their `Updated` line and affected
 nodes after every implementation phase.
 
-Updated: 2026-08-12 — all implementation phases complete; release v0.1.0
+Updated: 2026-08-12 — all phases complete; release v0.1.0 is synchronized
 
 ## Architecture diagram
 

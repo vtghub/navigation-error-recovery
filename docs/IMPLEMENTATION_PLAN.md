@@ -13,7 +13,7 @@ Status keys: `not started`, `in progress`, `blocked`, `complete`.
 | 4. Candidate-quality improvement | complete | Add measured candidate-coverage diagnostics and a controlled rotation-aware retrieval preset. | Recall improved from 50.0% to 93.3% within 10 px, but the MLP configuration was not promoted: 6.7% end-to-end accuracy and 10.3 s mean latency. |
 | 5. Calibration and safety | complete | Calibrate confidence, set an escalation threshold, and report risk/coverage. | `calibrate_confidence.py` yields a 0.999987 threshold for 100% precision on 1/30 accepted hard-profile pairs; all other cases escalate. |
 | 6. Final evidence package | complete | Produce final metrics, 30 outputs, success/failure visuals, video script, and submission-slide source. | `results/evidence-manifest.json` links results, calibration, visuals, and source documents. |
-| 7. Release gate | complete | Re-ran clean-environment validation, versioned artifacts, and promoted feature through `develop` to `main`. | 10 unit tests and `verify_submission.py` pass; release `v0.1.0` is ready to sync. |
+| 7. Release gate | complete | Re-ran clean-environment validation, versioned artifacts, promoted feature through `develop` to `main`, and synced GitHub. | 10 unit tests and `verify_submission.py` pass; `v0.1.0`, `develop`, `main`, and the feature branch are pushed. |
 
 ## Promotion rule
 

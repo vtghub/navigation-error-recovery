@@ -51,5 +51,5 @@ and current working state. Update it at the end of every implementation phase.
 ## Next action
 
 Release `v0.1.0` passed 10 unit tests and `verify_submission.py`; it is
-promoted from `feature/submission-readiness` through `develop` to `main` and
-ready for remote synchronization.
+promoted from `feature/submission-readiness` through `develop` to `main`.
+All three branches and the tag are synchronized to the configured GitHub remote.
